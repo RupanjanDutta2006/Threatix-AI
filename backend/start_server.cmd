@@ -1,21 +1,21 @@
 @echo off
-title CyberShield AI - Backend Server (Port 8000)
+title THREATIX AI - Backend Server (Port 8000)
 cd /d "%~dp0"
 
 set "PY_EXE=%~1"
 if "%PY_EXE%"=="" set "PY_EXE=python"
 
-echo ==============================================================================
-echo   CYBERSHIELD AI ? FASTAPI LIVE SERVER PROCESS
-echo   Listening on: http://127.0.0.1:8000
-echo   Press CTRL+C to terminate the server.
-echo ==============================================================================
+echo ===============================================================================
+echo                    THREATIX AI - FASTAPI BACKEND SERVER
+echo                    Listening on : http://127.0.0.1:8000
+echo                    API Docs     : http://127.0.0.1:8000/docs
+echo                    Press CTRL+C to stop the server.
+echo ===============================================================================
 echo.
 
-"%PY_EXE%" -m uvicorn app.main:app --host 127.0.0.1 --port 8000
+"%PY_EXE%" -m uvicorn app.main:app --host 127.0.0.1 --port 8000 --reload --reload-dir app --reload-dir threat_intel
 if errorlevel 1 (
     echo.
-    echo [ERROR] Server terminated with an error.
+    echo [ERROR] Threatix AI backend server terminated with an error.
     pause
 )
-
